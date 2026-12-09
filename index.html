@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shad's Christmas List</title>
+<meta name="description" content="Shad's Christmas wish list. Tap a gift to see it in the store.">
+<meta name="theme-color" content="#14432f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pine: #14432f;
+    --pine-deep: #0e3022;
+    --ribbon: #c8102e;
+    --ribbon-hover: #a50d26;
+    --gold: #c9a227;
+    --bg: #faf6ef;
+    --card: #ffffff;
+    --text: #1f2a24;
+    --muted: #5d6a62;
+    --line: #e9e1d3;
+    --shadow: 0 1px 2px rgba(20, 67, 47, .06), 0 6px 18px rgba(20, 67, 47, .08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --pine: #10382a;
+      --pine-deep: #0a2619;
+      --ribbon: #d8243f;
+      --ribbon-hover: #ee3a55;
+      --gold: #d8b546;
+      --bg: #121815;
+      --card: #1c2420;
+      --text: #eef2ef;
+      --muted: #a7b3ac;
+      --line: #2c3731;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.35);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  /* Header band with faint snow dots */
+  header {
+    background-color: var(--pine);
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,.22) 1.5px, transparent 2px),
+      radial-gradient(circle, rgba(255,255,255,.14) 1px, transparent 1.5px),
+      radial-gradient(circle, rgba(255,255,255,.18) 2px, transparent 2.5px);
+    background-size: 46px 46px, 29px 29px, 83px 83px;
+    background-position: 0 0, 13px 17px, 31px 9px;
+    color: #fff;
+    text-align: center;
+    padding: 44px 20px 40px;
+    border-bottom: 4px solid var(--gold);
+  }
+  header h1 {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 7vw, 3.1rem);
+    line-height: 1.1;
+    margin: 0;
+    letter-spacing: .3px;
+  }
+  header p {
+    margin: 10px 0 0;
+    opacity: .85;
+    font-size: 1rem;
+  }
+
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 16px 8px;
+  }
+  .count {
+    display: inline-block;
+    background: var(--ribbon);
+    color: #fff;
+    font-weight: 600;
+    font-size: .875rem;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+
+  /* Gift-tag card */
+  .card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 16px 16px 16px 34px;
+    display: grid;
+    grid-template-columns: 104px 1fr;
+    grid-template-areas:
+      "photo info"
+      "btn   btn";
+    gap: 14px 14px;
+    align-items: start;
+  }
+  .card::before {           /* the tag's gold ring */
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    background: var(--bg);
+  }
+  .photo {
+    grid-area: photo;
+    width: 104px;
+    aspect-ratio: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .photo .icon { font-size: 44px; line-height: 1; }
+  .info { grid-area: info; min-width: 0; }
+  .name {
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.25;
+    margin: 0 0 4px;
+  }
+  .meta {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: .925rem;
+    margin: 0 0 8px;
+  }
+  .meta .price { color: var(--text); font-weight: 700; }
+  .note { margin: 0 0 6px; font-size: .95rem; }
+  .options {
+    margin: 0;
+    font-size: .875rem;
+    color: var(--muted);
+    border-left: 3px solid var(--gold);
+    padding-left: 8px;
+  }
+  .btn {
+    grid-area: btn;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    background: var(--ribbon);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    border-radius: 10px;
+    transition: background-color .15s ease;
+  }
+  .btn:hover { background: var(--ribbon-hover); }
+  .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  /* Wider screens: two columns, bigger photo */
+  @media (min-width: 720px) {
+    main { padding: 32px 24px 8px; }
+    .list { grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card {
+      grid-template-columns: 132px 1fr;
+      grid-template-areas:
+        "photo info"
+        "photo btn";
+      grid-template-rows: 1fr auto;
+      padding: 20px 20px 20px 38px;
+      column-gap: 18px;
+    }
+    .photo { width: 132px; }
+    .btn { justify-self: start; }
+  }
+
+  footer {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+    text-align: center;
+    color: var(--muted);
+    font-size: .875rem;
+  }
+  noscript { display: block; padding: 16px; text-align: center; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Shad's Christmas List</h1>
+    <p>Tap any gift to see it in the store 🎄</p>
+  </header>
+
+  <main>
+    <span class="count" id="count"></span>
+    <ul class="list" id="list"></ul>
+    <noscript>Please turn on JavaScript to see the list.</noscript>
+  </main>
+
+  <footer>Prices are what the store showed when the item was added and may change.</footer>
+
+  <!-- Gift data lives in gifts.js — add one line there to add a gift. -->
+  <script src="gifts.js"></script>
+  <script>
+    (function () {
+      var gifts = window.GIFTS || [];
+
+      function esc(value) {
+        return String(value == null ? "" : value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+      // Only allow real web links, never javascript: or similar.
+      function safeUrl(url) {
+        try {
+          var u = new URL(url, location.href);
+          return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "#";
+        } catch (e) { return "#"; }
+      }
+      // Only allow images from this site's own images/ folder.
+      function safeImg(path) {
+        return /^images\/[\w.\-]+\.(jpe?g|png|webp)$/i.test(path || "") ? path : "";
+      }
+
+      var html = gifts.map(function (g) {
+        var img = safeImg(g.image);
+        var photo = img
+          ? '<img src="' + esc(img) + '" alt="' + esc(g.name) + '" width="400" height="400" loading="lazy" ' +
+            'onerror="this.parentNode.innerHTML=\'<span class=&quot;icon&quot; role=&quot;img&quot; aria-label=&quot;Gift&quot;>🎁</span>\'">'
+          : '<span class="icon" role="img" aria-label="Gift">🎁</span>';
+        var meta = esc(g.store) + (g.price ? ' · <span class="price">' + esc(g.price) + '</span>' : '');
+        return '<li class="card">' +
+          '<div class="photo">' + photo + '</div>' +
+          '<div class="info">' +
+            '<h2 class="name">' + esc(g.name) + '</h2>' +
+            '<p class="meta">' + meta + '</p>' +
+            (g.note ? '<p class="note">' + esc(g.note) + '</p>' : '') +
+            (g.options ? '<p class="options">' + esc(g.options) + '</p>' : '') +
+          '</div>' +
+          '<a class="btn" href="' + esc(safeUrl(g.url)) + '" target="_blank" rel="noopener noreferrer">View gift →</a>' +
+        '</li>';
+      }).join("");
+
+      document.getElementById("list").innerHTML = html;
+      document.getElementById("count").textContent = gifts.length + (gifts.length === 1 ? " gift" : " gifts");
+    })();
+  </script>
+</body>
+</html>
