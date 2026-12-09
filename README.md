@@ -14,6 +14,10 @@ A one-page wish list. Family opens one link, sees each gift, taps **View gift â†
 
    `price`, `note` and `options` can be `""` to leave them out.
    If the photo is missing, the card shows a ğŸ icon instead.
+
+   Optional style photos: put them in `images/` and add
+   `inspo: ["images/style-1.jpg", "images/style-2.jpg"]` to the line.
+   They show as small tappable thumbnails on that card.
 3. **Publish:**
 
    ```

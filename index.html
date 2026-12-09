@@ -165,6 +165,27 @@
     border-left: 3px solid var(--gold);
     padding-left: 8px;
   }
+  .inspo { margin: 10px 0 0; }
+  .inspo-label {
+    display: block;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .inspo-row { display: flex; gap: 5px; }
+  .inspo-row a {
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 48px;
+    aspect-ratio: 3 / 4;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .inspo-row a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .inspo-row img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; display: block; }
   .btn {
     grid-area: btn;
     display: flex;
@@ -257,6 +278,14 @@
           ? '<img src="' + esc(img) + '" alt="' + esc(g.name) + '" width="400" height="400" loading="lazy" ' +
             'onerror="this.parentNode.innerHTML=\'<span class=&quot;icon&quot; role=&quot;img&quot; aria-label=&quot;Gift&quot;>🎁</span>\'">'
           : '<span class="icon" role="img" aria-label="Gift">🎁</span>';
+        var inspo = (Array.isArray(g.inspo) ? g.inspo : []).map(safeImg).filter(Boolean);
+        var inspoHtml = inspo.length
+          ? '<div class="inspo"><span class="inspo-label">Style I\'m going for (tap to enlarge)</span><div class="inspo-row">' +
+            inspo.map(function (p, i) {
+              return '<a href="' + esc(p) + '" target="_blank" rel="noopener"><img src="' + esc(p) +
+                '" alt="Style inspiration ' + (i + 1) + '" loading="lazy"></a>';
+            }).join("") + '</div></div>'
+          : '';
         var meta = esc(g.store) + (g.price ? ' · <span class="price">' + esc(g.price) + '</span>' : '');
         return '<li class="card">' +
           '<div class="photo">' + photo + '</div>' +
@@ -265,6 +294,7 @@
             '<p class="meta">' + meta + '</p>' +
             (g.note ? '<p class="note">' + esc(g.note) + '</p>' : '') +
             (g.options ? '<p class="options">' + esc(g.options) + '</p>' : '') +
+            inspoHtml +
           '</div>' +
           '<a class="btn" href="' + esc(safeUrl(g.url)) + '" target="_blank" rel="noopener noreferrer">View gift →</a>' +
         '</li>';
